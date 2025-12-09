@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Learnnode Maps - Home</title>
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.3/dist/leaflet.css"
+  />
+  <script src="https://unpkg.com/leaflet@1.9.3/dist/leaflet.js"></script>
+
+  <style>
+    #map {
+      height: 500px;
+      width: 100%;
+      margin-top: 10px;
+    }
+    #goHome {
+      padding: 8px 14px;
+      background: #4caf50;
+      border: none;
+      color: white;
+      cursor: pointer;
+      border-radius: 5px;
+      font-size: 16px;
+    }
+  </style>
+</head>
+<body>
+
+<h2>Learnnode Maps – Home Button, Marker & Polygon</h2>
+<button id="goHome">Go to Home</button>
+
+<div id="map"></div>
+
+<script>
+  const homeCoords = [59.454202, 24.869329]; 
+
+  const map = L.map('map').setView(homeCoords, 14);
+
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    attribution: '&copy; OpenStreetMap contributors'
+  }).addTo(map);
+
+  L.marker(homeCoords)
+    .addTo(map)
+    .bindPopup("My Home")
+    .openPopup();
+
+  const polygon = L.polygon([
+    [homeCoords[0] + 0.001, homeCoords[1] - 0.001],
+    [homeCoords[0] + 0.001, homeCoords[1] + 0.001],
+    [homeCoords[0] - 0.001, homeCoords[1] + 0.001],
+    [homeCoords[0] - 0.001, homeCoords[1] - 0.001]
+  ]).addTo(map);
+
+  document.getElementById("goHome").onclick = () => {
+    map.setView(homeCoords, 15);
+  };
+</script>
+
+</body>
+</html>
